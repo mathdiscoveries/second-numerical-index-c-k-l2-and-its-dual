@@ -1,0 +1,427 @@
+{
+  "checks": [
+    {
+      "detail": "0.7071",
+      "name": "inv_sqrt2_4dp_outward",
+      "ok": true
+    },
+    {
+      "detail": "0.2071",
+      "name": "gap_4dp_outward",
+      "ok": true
+    },
+    {
+      "detail": "0.707106",
+      "name": "inv_sqrt2_6dp_outward",
+      "ok": true
+    },
+    {
+      "detail": "0.207106",
+      "name": "gap_6dp_outward",
+      "ok": true
+    },
+    {
+      "detail": "v_witness=1",
+      "name": "box1_v_witness",
+      "ok": true
+    },
+    {
+      "detail": "primal_floor=2",
+      "name": "box1_primal_floor",
+      "ok": true
+    },
+    {
+      "detail": "adj_norm_sq=1",
+      "name": "box1_adjoint_drop",
+      "ok": true
+    },
+    {
+      "detail": "N=2",
+      "name": "trunc_N2_primal_norm",
+      "ok": true
+    },
+    {
+      "detail": "N=2, shifts=25",
+      "name": "trunc_N2_const_shift_dist",
+      "ok": true
+    },
+    {
+      "detail": "N=2",
+      "name": "trunc_N2_untied_dist",
+      "ok": true
+    },
+    {
+      "detail": "N=2",
+      "name": "trunc_N2_adjoint_dist",
+      "ok": true
+    },
+    {
+      "detail": "N=2",
+      "name": "trunc_N2_radius_witness",
+      "ok": true
+    },
+    {
+      "detail": "N=4",
+      "name": "trunc_N4_primal_norm",
+      "ok": true
+    },
+    {
+      "detail": "N=4, shifts=25",
+      "name": "trunc_N4_const_shift_dist",
+      "ok": true
+    },
+    {
+      "detail": "N=4",
+      "name": "trunc_N4_untied_dist",
+      "ok": true
+    },
+    {
+      "detail": "N=4",
+      "name": "trunc_N4_adjoint_dist",
+      "ok": true
+    },
+    {
+      "detail": "N=4",
+      "name": "trunc_N4_radius_witness",
+      "ok": true
+    },
+    {
+      "detail": "N=8",
+      "name": "trunc_N8_primal_norm",
+      "ok": true
+    },
+    {
+      "detail": "N=8, shifts=25",
+      "name": "trunc_N8_const_shift_dist",
+      "ok": true
+    },
+    {
+      "detail": "N=8",
+      "name": "trunc_N8_untied_dist",
+      "ok": true
+    },
+    {
+      "detail": "N=8",
+      "name": "trunc_N8_adjoint_dist",
+      "ok": true
+    },
+    {
+      "detail": "N=8",
+      "name": "trunc_N8_radius_witness",
+      "ok": true
+    },
+    {
+      "detail": "N=16",
+      "name": "trunc_N16_primal_norm",
+      "ok": true
+    },
+    {
+      "detail": "N=16, shifts=25",
+      "name": "trunc_N16_const_shift_dist",
+      "ok": true
+    },
+    {
+      "detail": "N=16",
+      "name": "trunc_N16_untied_dist",
+      "ok": true
+    },
+    {
+      "detail": "N=16",
+      "name": "trunc_N16_adjoint_dist",
+      "ok": true
+    },
+    {
+      "detail": "N=16",
+      "name": "trunc_N16_radius_witness",
+      "ok": true
+    },
+    {
+      "detail": "N=32",
+      "name": "trunc_N32_primal_norm",
+      "ok": true
+    },
+    {
+      "detail": "N=32, shifts=25",
+      "name": "trunc_N32_const_shift_dist",
+      "ok": true
+    },
+    {
+      "detail": "N=32",
+      "name": "trunc_N32_untied_dist",
+      "ok": true
+    },
+    {
+      "detail": "N=32",
+      "name": "trunc_N32_adjoint_dist",
+      "ok": true
+    },
+    {
+      "detail": "N=32",
+      "name": "trunc_N32_radius_witness",
+      "ok": true
+    },
+    {
+      "detail": "||Phi||=2",
+      "name": "iso_phi_norm",
+      "ok": true
+    },
+    {
+      "detail": "||Phi^{-1}||=2",
+      "name": "iso_phi_inv_norm",
+      "ok": true
+    },
+    {
+      "detail": "s_sq=49/25",
+      "name": "two_plane_3_4_5_0",
+      "ok": true
+    },
+    {
+      "detail": "s_sq=49/25",
+      "name": "two_plane_3_4_5_1",
+      "ok": true
+    },
+    {
+      "detail": "s_sq=289/169",
+      "name": "two_plane_5_12_13_0",
+      "ok": true
+    },
+    {
+      "detail": "s_sq=289/169",
+      "name": "two_plane_5_12_13_1",
+      "ok": true
+    },
+    {
+      "detail": "s_sq=529/289",
+      "name": "two_plane_8_15_17_0",
+      "ok": true
+    },
+    {
+      "detail": "s_sq=529/289",
+      "name": "two_plane_8_15_17_1",
+      "ok": true
+    },
+    {
+      "detail": "s_sq=961/625",
+      "name": "two_plane_7_24_25_0",
+      "ok": true
+    },
+    {
+      "detail": "s_sq=961/625",
+      "name": "two_plane_7_24_25_1",
+      "ok": true
+    },
+    {
+      "detail": "s_sq=1681/841",
+      "name": "two_plane_20_21_29_0",
+      "ok": true
+    },
+    {
+      "detail": "s_sq=1681/841",
+      "name": "two_plane_20_21_29_1",
+      "ok": true
+    },
+    {
+      "detail": "s_sq=2401/1681",
+      "name": "two_plane_9_40_41_0",
+      "ok": true
+    },
+    {
+      "detail": "s_sq=2401/1681",
+      "name": "two_plane_9_40_41_1",
+      "ok": true
+    },
+    {
+      "detail": "s_sq=2209/1369",
+      "name": "two_plane_12_35_37_0",
+      "ok": true
+    },
+    {
+      "detail": "s_sq=2209/1369",
+      "name": "two_plane_12_35_37_1",
+      "ok": true
+    },
+    {
+      "detail": "s_sq=5041/3721",
+      "name": "two_plane_11_60_61_0",
+      "ok": true
+    },
+    {
+      "detail": "s_sq=5041/3721",
+      "name": "two_plane_11_60_61_1",
+      "ok": true
+    },
+    {
+      "detail": "s_sq=5329/2809",
+      "name": "two_plane_28_45_53_0",
+      "ok": true
+    },
+    {
+      "detail": "s_sq=5329/2809",
+      "name": "two_plane_28_45_53_1",
+      "ok": true
+    },
+    {
+      "detail": "s_sq=7921/4225",
+      "name": "two_plane_33_56_65_0",
+      "ok": true
+    },
+    {
+      "detail": "s_sq=7921/4225",
+      "name": "two_plane_33_56_65_1",
+      "ok": true
+    },
+    {
+      "detail": "s_sq=6241/4225",
+      "name": "two_plane_16_63_65_0",
+      "ok": true
+    },
+    {
+      "detail": "s_sq=6241/4225",
+      "name": "two_plane_16_63_65_1",
+      "ok": true
+    },
+    {
+      "detail": "s_sq=10609/5329",
+      "name": "two_plane_48_55_73_0",
+      "ok": true
+    },
+    {
+      "detail": "s_sq=10609/5329",
+      "name": "two_plane_48_55_73_1",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {
+    "truncationRows": "2 & 1 & 2 & 2 & 1 & 1 \\\\\n4 & 1 & 2 & 2 & 1 & 1 \\\\\n8 & 1 & 2 & 2 & 1 & 1 \\\\\n16 & 1 & 2 & 2 & 1 & 1 \\\\\n32 & 1 & 2 & 2 & 1 & 1 \\\\"
+  },
+  "values": {
+    "adjointQuotientExact": {
+      "auxiliary": false,
+      "key": "adjointQuotientExact",
+      "note": "Exact adjoint quotient norm ||T* + Z(c(H)*)|| = 1",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    },
+    "alphaGridCount": {
+      "auxiliary": false,
+      "key": "alphaGridCount",
+      "note": "Number of exact rational limit skew shifts alpha in [-3, 3]",
+      "ratio": null,
+      "raw": "25",
+      "tex": "25",
+      "word": "twenty-five"
+    },
+    "dualGapLower": {
+      "auxiliary": false,
+      "key": "dualGapLower",
+      "note": "Outward downward 4-decimal bound for 1/sqrt(2) - 1/2",
+      "ratio": null,
+      "raw": "0.2071",
+      "tex": "0.2071",
+      "word": null
+    },
+    "dualGapLowerSix": {
+      "auxiliary": true,
+      "key": "dualGapLowerSix",
+      "note": "Outward downward 6-decimal bound for 1/sqrt(2) - 1/2",
+      "ratio": null,
+      "raw": "0.207106",
+      "tex": "0.207106",
+      "word": null
+    },
+    "invSqrtTwoLower": {
+      "auxiliary": false,
+      "key": "invSqrtTwoLower",
+      "note": "Outward downward 4-decimal bound for 1/sqrt(2)",
+      "ratio": null,
+      "raw": "0.7071",
+      "tex": "0.7071",
+      "word": null
+    },
+    "invSqrtTwoLowerSix": {
+      "auxiliary": true,
+      "key": "invSqrtTwoLowerSix",
+      "note": "Outward downward 6-decimal bound for 1/sqrt(2)",
+      "ratio": null,
+      "raw": "0.707106",
+      "tex": "0.707106",
+      "word": null
+    },
+    "isoNormPhi": {
+      "auxiliary": false,
+      "key": "isoNormPhi",
+      "note": "Exact operator norm ||Phi|| = 2",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "isoNormPhiInv": {
+      "auxiliary": false,
+      "key": "isoNormPhiInv",
+      "note": "Exact operator norm ||Phi^{-1}|| = 2",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "maxL1RatioSq": {
+      "auxiliary": true,
+      "key": "maxL1RatioSq",
+      "note": "Maximum (|c1|+|c2|)^2 attained among rational Pythagorean probes",
+      "ratio": null,
+      "raw": "1681/841",
+      "tex": "1681/841",
+      "word": null
+    },
+    "primalQuotientExact": {
+      "auxiliary": false,
+      "key": "primalQuotientExact",
+      "note": "Exact primal quotient floor ||T + Z(c(H))|| = 2",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
+    },
+    "totalChecks": {
+      "auxiliary": false,
+      "key": "totalChecks",
+      "note": "Total exact rational and outward-rounding assertions passed",
+      "ratio": null,
+      "raw": "58",
+      "tex": "58",
+      "word": "fifty-eight"
+    },
+    "truncationSizesCount": {
+      "auxiliary": false,
+      "key": "truncationSizesCount",
+      "note": "Number of finite block sizes tested in Table 1",
+      "ratio": null,
+      "raw": "5",
+      "tex": "5",
+      "word": "five"
+    },
+    "twoPlaneProbes": {
+      "auxiliary": false,
+      "key": "twoPlaneProbes",
+      "note": "Number of rational Pythagorean unit-circle probes",
+      "ratio": null,
+      "raw": "24",
+      "tex": "24",
+      "word": "twenty-four"
+    },
+    "witnessRadius": {
+      "auxiliary": false,
+      "key": "witnessRadius",
+      "note": "Exact numerical radius witness v(T) = 1",
+      "ratio": null,
+      "raw": "1",
+      "tex": "1",
+      "word": "one"
+    }
+  }
+}
