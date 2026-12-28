@@ -156,6 +156,58 @@ sources:
       constants 49/(9*sqrt(21)) < sqrt(2) and 9*sqrt(21)/49 > 1/sqrt(2)
       (alongside conditional exact values sqrt(243/343) = 9*sqrt(21)/49 that
       remain excluded from all unconditional headline claims in Challenge.lean).
+  - title: "The group of isometries of a Banach space and duality"
+    authors:
+      - "Miguel Martin"
+    id: "arXiv:0809.3644"
+    type: paper
+    location: "https://arxiv.org/abs/0809.3644"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "The Space of Bounded Maps into a Banach Space"
+    authors:
+      - "Meyer Jerison"
+    id: "doi:10.2307/1969472"
+    type: paper
+    location: "Ann. of Math. (2) 52 (1950), 309-327"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: "We did not read the original paper. Jerison’s isometry theorem for strictly convex fibres, as quoted in Jamshidi and Sady, Section 1 (arXiv:1804.01499), applies to exp(tT) when T has numerical radius zero on C(K, ℓ₂ᵈ) for nonempty compact Hausdorff K and real ℓ₂ᵈ with d ≥ 2. The base map is the identity for small t. Differentiation at zero gives the continuous skew-adjoint multiplier form in Claim 2 (continuousMap_skew_projection). ContinuousMapLower.lean independently derives this implication from ‖T − P(T)‖ ≤ 2v(T)."
+  - title: "On the compact operators case of the Bishop-Phelps-Bollobás property for numerical radius"
+    authors:
+      - "Domingo Garcia"
+      - "Manuel Maestre"
+      - "Miguel Martin"
+      - "Oscar Roldan"
+    id: "arXiv:2102.10937"
+    type: paper
+    location: "https://arxiv.org/abs/2102.10937"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Numerical index of Banach spaces and duality"
+    authors:
+      - "Konstantin Boyko"
+      - "Vladimir Kadets"
+      - "Miguel Martin"
+      - "Dirk Werner"
+    id: "arXiv:math/0509374"
+    type: paper
+    location: "https://arxiv.org/abs/math/0509374"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
+  - title: "Hermitian operators and isometries on sums of Banach spaces"
+    authors:
+      - "R. J. Fleming"
+      - "J. E. Jamison"
+    id: "doi:10.1017/s0013091500028583"
+    type: paper
+    location: "https://doi.org/10.1017/s0013091500028583"
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Background prior-work reference surfaced in litsearch."
 
 related_formalizations:
   - id: "https://doi.org/10.5281/zenodo.24748512"
