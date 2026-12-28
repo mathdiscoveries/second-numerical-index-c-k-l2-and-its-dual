@@ -20,8 +20,8 @@ set_option autoImplicit false
 # Headline Theorem 2(1): Universal Lower Bound `n'(ℓ₁(Γ, ℓ₂ᵈ)) ≥ 1 / √2` and Skew Characterization
 
 Proves:
-- Exact column operator norm on `Y = ℓ₁(Γ, ℓ₂ᵈ)` via `lp.hasSum_single`;
-- Column state inequality `|⟪u, symPart U_{jj} u⟫| + ∑'_{i ≠ j} ‖U_{ij} u‖ ≤ v(U)`;
+- Column upper bound for the operator norm on `Y = ℓ₁(Γ, ℓ₂ᵈ)` via `lp.hasSum_single`;
+- Column state inequality for `‖u‖ = 1`, `|⟪u, symPart U_{jj} u⟫| + ∑'_{i ≠ j} ‖U_{ij} u‖ ≤ v(U)`;
 - Skew-diagonal operator `W = diag(skewPart U_{jj})` lies in `Z(Y)`;
 - Spectral-free elementary 2D diagonalization giving `‖U - W‖ ≤ √2 * v(U)`;
 - `n'(ℓ₁(Γ, ℓ₂ᵈ)) ≥ 1 / √2` and `Z(ℓ₁(Γ, ℓ₂ᵈ)) = {diag(L_j) : L_j skew, sup ‖L_j‖ < ∞}`.
@@ -176,7 +176,7 @@ section Ell1Columns
 
 variable {Γ : Type*} [DecidableEq Γ] {d : ℕ}
 
-/-- Column operator norm bound on `ℓ₁(Γ, ℓ₂ᵈ)`: if `‖U (single j u)‖ ≤ M * ‖u‖` for all `j, u`,
+/-- Column operator norm bound on `ℓ₁(Γ, ℓ₂ᵈ)`: if `0 ≤ M` and `‖U (single j u)‖ ≤ M * ‖u‖` for all `j, u`,
 then `‖U‖ ≤ M`. -/
 theorem ell1_opNorm_le_of_single (U : lp (fun _ : Γ => EuclideanSpace ℝ (Fin d)) 1 →L[ℝ] lp (fun _ : Γ => EuclideanSpace ℝ (Fin d)) 1) {M : ℝ} (hM : 0 ≤ M)
     (hcol : ∀ (j : Γ) (u : EuclideanSpace ℝ (Fin d)), ‖U (lp.single 1 j u)‖ ≤ M * ‖u‖) :
@@ -260,7 +260,7 @@ private theorem offDiagNorm_smul (U : lp (fun _ : Γ => EuclideanSpace ℝ (Fin 
       map_smul (blockEntry U i j) c u
     rw [h, norm_smul, Real.norm_eq_abs]
 
-/-- Column state inequality (4.2): `|⟪u, symPart U_{jj} u⟫| + offDiagNorm U j u ≤ v(U)`. -/
+/-- For `‖u‖ = 1`, the column state inequality gives `|⟪u, symPart U_{jj} u⟫| + offDiagNorm U j u ≤ v(U)`. -/
 private theorem ell1_column_state_ineq (U : lp (fun _ : Γ => EuclideanSpace ℝ (Fin d)) 1 →L[ℝ] lp (fun _ : Γ => EuclideanSpace ℝ (Fin d)) 1) (j : Γ)
     {u : EuclideanSpace ℝ (Fin d)} (hu : ‖u‖ = 1) :
     |inner ℝ u (symPart (blockEntry U j j) u)| + offDiagNorm U j u ≤ numericalRadius U := by

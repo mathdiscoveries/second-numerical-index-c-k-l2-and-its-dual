@@ -6,13 +6,13 @@ project:
   description: >-
     For finite-dimensional real Hilbert spaces H = l2^d (d >= 2), we prove in
     pure-kernel Lean 4 + Mathlib (12 of 12 compared results: 8 main theorems,
-    2 direct corollaries, 2 supporting results; zero sorry, zero native_decide,
+    2 direct corollaries, 2 supporting results; zero sorry in the proved library, zero native_decide,
     standard axioms only): n'(C(K, H)) >= 1/2 for nonempty compact Hausdorff K
     with a contractive linear projection onto Z(C(K, H)) and skew-adjoint
     multiplier characterization; sharp equality n'(C(K, l2^d)) = n'(C(K, C)_R) =
     1/2 (C(K, C)_R regarded as a real space) whenever K has a non-isolated
     G_delta point (partially answering KLMM Problem 9.6); n'(l1(Gamma, H)) >=
-    1/sqrt(2); isometric dual C(K, H)* ~= l1(K, H) and strict dual separation
+    1/sqrt(2) for nonempty Gamma; isometric dual C(K, H)* ~= l1(K, H) and strict dual separation
     n'(X*) > n'(X) for countably infinite compact Hausdorff K (settling KLMM
     Problem 9.4 negatively); adjoint quotient-norm drop ||T* + Z(X*)|| = 1 < 2
     = ||T + Z(X)|| on c(l2^2); v(T*) = v(T); isomorphic contrast c(H) ~= c0(H)
@@ -56,7 +56,7 @@ sources:
     id: "arXiv:1604.06198"
     type: paper
     location: "https://arxiv.org/abs/1604.06198"
-    relationship: background
+    relationship: formalizes
     note: >-
       Read depth: arXiv:1604.06198v1 (2016) and the 22 July 2017 author revision
       read in full; published journal edition (Proc. Roy. Soc. Edinburgh Sect. A
@@ -67,6 +67,14 @@ sources:
       for complex X, and raises the question between Proposition 5.1 and Lemma
       5.2 (v1 p. 15 between Proposition 6.1 and Lemma 6.2) on whether
       ||T* + Z(X*)|| = ||T + Z(X)||.
+      In Basic.lean, secondNumericalIndex_ge_dual_of_skew_surj formalizes
+      the index inequality of Lemma 5.3 (v1 Lemma 6.3). For a nontrivial
+      real normed space X, if every operator in Z(X*) is the adjoint of
+      one in Z(X), then n'(X*) <= n'(X). Claim 11
+      (secondNumericalIndex_c0_contrast) applies this to X = c₀(ℓ₂ᵈ)
+      for real ℓ₂ᵈ with d ≥ 2. Lemma 1.10 also quotes Payá’s Lemma 5,
+      whose diagonal conclusion applies coordinatewise in Claim 7
+      (ell1_skew_characterization). Lean proves this part independently.
   - title: "Functional hilbertian sums"
     authors:
       - "Haskell Rosenthal"
@@ -96,7 +104,7 @@ sources:
   - title: "Projecting m onto c_0"
     authors:
       - "Robert Whitley"
-    id: "https://zbmath.org/?q=an:0139.06401"
+    id: "https://zbmath.org/?q=an:0143.15301"
     type: paper
     location: "Amer. Math. Monthly 73 (1966), 285-286"
     relationship: adapts
@@ -109,8 +117,8 @@ sources:
       - "John Duncan"
       - "Colin M. McGregor"
       - "John D. Pryce"
-      - "Anthony J. White"
-    id: "https://zbmath.org/?q=an:0202.41701"
+      - "A. J. White"
+    id: "https://zbmath.org/?q=an:0197.10402"
     type: paper
     location: "J. London Math. Soc. (2) 2 (1970), 481-488"
     relationship: independently-proves
@@ -124,23 +132,19 @@ sources:
     id: "https://zbmath.org/?q=an:0464.47001"
     type: paper
     location: "Quart. J. Math. Oxford Ser. (2) 33 (1982), no. 3, 357-364"
-    relationship: background
+    relationship: adapts
     note: >-
-      doi:10.1093/qmath/33.3.357 (Zbl 0464.47001). Read depth: bibliographic
-      metadata verified via zbMATH and cited via KLMM 2017 Lemma 1.10 (v1
-      Lemma 2.10, ref. [27]); primary Oxford PDF not read. Lemma 5 provides the
-      qualitative antecedent that zero-numerical-radius operators on
-      non-Euclidean absolute sums are diagonal (applied coordinatewise to
-      Z(l1(Gamma, H)) in Claim 7 / Theorem 7), whereas Claims 6 and 7 provide
-      an independent elementary two-plane proof and unconditional pure-kernel
-      Lean 4 formalization of the quantitative residual estimate
-      ||U - W|| <= sqrt(2) v(U) and universal lower bound
-      n'(l1(Gamma, H)) >= 1/sqrt(2) (written Lemma 20 of the unrefereed
-      companion Zenodo preprint v3, doi:10.5281/zenodo.24748512, outside Lean,
-      yields stronger constants 49/(9*sqrt(21)) and 9*sqrt(21)/49 when paired
-      with the column-state inequality); both the qualitative skew-diagonal
-      characterization and the unconditional quantitative bounds are proved
-      self-containedly in Lean 4 in Ell1Lower.lean.
+      doi:10.1093/qmath/33.3.357 (Zbl 0464.47001). We verified the metadata
+      via zbMATH. The original paper was not read. Payá’s Lemma 5,
+      as quoted in Kim, Lee, Martín and Merí, Lemma 1.10 (2017 revision,
+      v1 Lemma 2.10, ref. [27]), gives diagonality for operators of numerical radius zero
+      on an absolute sum of two Banach spaces with a non-Euclidean sum norm.
+      For nonempty Γ and real H = ℓ₂ᵈ with d ≥ 2, splitting off each coordinate
+      of ℓ₁(Γ, H) gives the diagonal part of the forward implication in Claim 7
+      (ell1_skew_characterization). Ell1Lower.lean independently derives it
+      from ‖U − W‖ ≤ √2 v(U), where W acts on each coordinate j by the
+      skew part of the block U_{jj}. This estimate also yields Claim 6
+      (secondNumericalIndex_ell1_ge_inv_sqrt_two).
   - title: "The second numerical index of sums of a Hilbert space and a Banach space"
     authors:
       - "Tyler B. Hughes"
@@ -173,7 +177,31 @@ sources:
     location: "Ann. of Math. (2) 52 (1950), 309-327"
     relationship: adapts
     author_endorsement: not-contacted
-    note: "We did not read the original paper. Jerison’s isometry theorem for strictly convex fibres, as quoted in Jamshidi and Sady, Section 1 (arXiv:1804.01499), applies to exp(tT) when T has numerical radius zero on C(K, ℓ₂ᵈ) for nonempty compact Hausdorff K and real ℓ₂ᵈ with d ≥ 2. The base map is the identity for small t. Differentiation at zero gives the continuous skew-adjoint multiplier form in Claim 2 (continuousMap_skew_projection). ContinuousMapLower.lean independently derives this implication from ‖T − P(T)‖ ≤ 2v(T)."
+    note: >-
+      We did not read the original paper. Jerison’s isometry theorem for
+      strictly convex fibres, as quoted in Jamshidi and Sady, Section 1
+      (arXiv:1804.01499), applies to exp(tT) when T has numerical radius
+      zero on C(K, ℓ₂ᵈ) for nonempty compact Hausdorff K and real ℓ₂ᵈ
+      with d ≥ 2. The base map is the identity for small t. Differentiation
+      at zero gives the continuous skew-adjoint multiplier form in Claim 2
+      (continuousMap_skew_projection). ContinuousMapLower.lean independently
+      derives this implication from ‖T − P(T)‖ ≤ 2v(T).
+  - title: "A note on nonlinear isometries between vector-valued function spaces"
+    authors:
+      - "Arya Jamshidi"
+      - "Fereshteh Sady"
+    id: "arXiv:1804.01499"
+    type: paper
+    location: "https://arxiv.org/abs/1804.01499"
+    relationship: adapts
+    author_endorsement: not-contacted
+    note: >-
+      Section 1 quotes Jerison’s isometry theorem for strictly convex fibres.
+      For nonempty compact Hausdorff K and real ℓ₂ᵈ with d ≥ 2, applying
+      this version to exp(tT) for T in Z(C(K, ℓ₂ᵈ)) and differentiating
+      at zero gives the multiplier form in Claim 2 (continuousMap_skew_projection).
+      ContinuousMapLower.lean proves the characterization and the projection
+      estimate independently.
   - title: "On the compact operators case of the Bishop-Phelps-Bollobás property for numerical radius"
     authors:
       - "Domingo Garcia"
@@ -217,8 +245,10 @@ related_formalizations:
       numerical index of sums of a Hilbert space and a Banach space", Zenodo
       v3, unrefereed by a human mathematician) proving n'(H oplus_infty H) =
       n'(H oplus_1 H) = sqrt(243/343) = 9*sqrt(21)/49 for 2-summand sums
-      (Theorems 5-6 and Corollaries 7-8) alongside a written Lemma 20 for
-      c_0- and l_1-sums. The present package is completely independent of that
+      (Theorems 5-6 and Corollaries 7-8) alongside a written Lemma 20, a
+      Hilbert support-function inequality outside Lean. It treats no sums of
+      three or more spaces. The inequality can be applied to rows of c_0-sums
+      and columns of l_1-sums. The present package is completely independent of that
       preprint and proves its 12 results on C(K, l2^d), l1(Gamma, l2^d),
       KLMM Problems 9.4 and 9.6, c_0(H) vs c(H), and Phillips-Whitley
       noncomplementation unconditionally in pure-kernel Lean 4 without importing
@@ -248,7 +278,7 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with local Lean 4 kernel checking (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission); individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with Lean 4 kernel checking (archived lake build and Verify.lean axiom checks on the implementation library, while Challenge.lean holds Palomar Comparator sorry placeholders and verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission); individual AI model names, versions, and session logs are not included in this archive."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
@@ -258,7 +288,7 @@ automation:
         prompt transcripts and session logs are not archived in this
         repository.
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build on Solution.lean and the implementation library, plus Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; independent Palomar Comparator verification runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 
 fidelity:
   divergences: >-
@@ -357,7 +387,8 @@ alignment:
       note: "Self-contained almost-disjoint-sets proof that none of c0(R), c(l2^d), or c0(l2^d) admits a bounded linear projection from l_infty."
 
 acknowledgements: >-
-  Built on Lean 4 and Mathlib (v4.35.0). Background literature (read depths
+  Built on Lean 4 and Mathlib (v4.35.0). Cited literature (read depths
   documented in sources above): Kim, Lee, Martin, and Meri (arXiv:1604.06198),
-  Rosenthal (1986), Paya (1982), Phillips (1940), Whitley (1966), and Duncan,
+  Rosenthal (1986), Paya (1982), Phillips (1940), Jerison (1950) via Jamshidi
+  and Sady, Whitley (1966), and Duncan,
   McGregor, Pryce, and White (1970).

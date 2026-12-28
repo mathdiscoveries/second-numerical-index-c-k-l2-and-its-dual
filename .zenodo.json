@@ -42,7 +42,17 @@
     {
       "identifier": "https://doi.org/10.5281/zenodo.24748512",
       "relation": "references",
-      "resource_type": "software"
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://doi.org/10.2307/1969472",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1017/s0013091500028583",
+      "relation": "references",
+      "resource_type": "publication-article"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."

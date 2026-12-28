@@ -1,54 +1,15 @@
 {
   "schema": "reader-checksums-v1",
-  "note": "Digests printed in the paper or companion dossier identify the audited source files as of that document's build. Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`; `dossier_sha256`, when present, is the digest the dossier printed for a Lean file whose comments changed afterwards with its code unchanged. `dossier_code_sha256` uses the same normalized Lean code SHA-256 as `receipt.json` `per_file_code_signatures[path].code_sha256`: strip `--` line comments and nested `/- ... -/` block comments (replacing same-line block comments with spaces to preserve column layout, while keeping strings, raw/interpolated strings, char literals, and guillemet identifiers verbatim), strip trailing ASCII spaces and `\\r` from each line, drop empty lines, join the remaining lines with `\\n`, and take UTF-8 SHA-256 (files containing `#guard_msgs` or isolated `\\r` are hashed byte-exact). `dossier_doc_slots`, when present, records the same doc-comment slot list (`[code_line_index, line_has_code, \"mod_doc\" | \"decl_doc\"]`) as `per_file_code_signatures[path].doc_slots`. When only comments changed, the dossier-era `dossier_code_sha256` equals the shipped `per_file_code_signatures[path].code_sha256`.",
+  "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that the audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does.",
   "files": [
     {
-      "path": "README.md",
-      "source_sha256": "3fde25e3eb41d3265704a8b6c18fdae3f88038589bfbfec2c89398e429046e2e",
-      "source_lines": 44,
-      "reader_sha256": "1ec3e23de9e663c14bc5188943bb1c9e0e055395ab7e59aec5bfa99253e32c0a",
-      "reader_lines": 51,
-      "summary": "reader checksum note added"
-    },
-    {
-      "path": "SecondNumericalIndexCKL2AndItsDual/fidelity.json",
-      "source_sha256": "da994a58a1f062e1815e0b032f7509f5f43bf5ba566657d5efa925d82e345c7d",
-      "source_lines": 356,
-      "reader_sha256": "6f24f4be4b31120b7c8cff7ebd9f663137ecfba4b0e044769cf4f48bd020da77",
-      "reader_lines": 284,
-      "summary": "standalone reader metadata export"
-    },
-    {
-      "path": "SecondNumericalIndexCKL2AndItsDual/receipt.json",
-      "source_sha256": "113e9379031ed14d38171bca659b9c058630370987dd0bd68f67d1fd3e72f1e1",
-      "source_lines": 2149,
-      "reader_sha256": "f5c0ebe9c14084456aa2e3f90e6a89dcb9adc4476e37fd142dfef0506778c584",
-      "reader_lines": 1948,
-      "summary": "standalone reader metadata export"
-    },
-    {
-      "path": "formalization.yaml",
-      "source_sha256": "75d53d9222e101b1a3844112bd34c32eb5dfe44c291d18f0b465ed307abedebe",
-      "source_lines": 332,
-      "reader_sha256": "5ecfb8a5ab0e979e9b8d36883eba6c7f2c51db861c257135bebb8056ef3f9791",
-      "reader_lines": 363,
-      "summary": "standalone reader metadata export"
-    },
-    {
-      "path": "CITATION.cff",
-      "source_sha256": "0d01cd06da0c988e36596169166f2b3c1cf449bc47c9d13292e205bbdf063502",
-      "source_lines": 31,
-      "reader_sha256": "e2dfbe829eb8b2133687d2e1935fc9f6649d28de498e7a9b00de90127eaaac97",
-      "reader_lines": 32
-    },
-    {
       "path": "Challenge.lean",
-      "source_sha256": "1b9b3d06f39b2dbcdfe1ef19ccff2fb417f5700ba42bb4c8a4c879ff47b4383c",
+      "source_sha256": "077381c819b2b80d72c8c4328335ab8d77948912ed32b0edc0b98565f9ab01bc",
       "source_lines": 209,
       "reader_sha256": "077381c819b2b80d72c8c4328335ab8d77948912ed32b0edc0b98565f9ab01bc",
       "reader_lines": 209,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
       "dossier_sha256": "1b9b3d06f39b2dbcdfe1ef19ccff2fb417f5700ba42bb4c8a4c879ff47b4383c",
-      "summary": "comment-only docstring clarification (Prop. 5.1 / Lemma 5.2 attribution)",
       "dossier_code_sha256": "cbe8869d0c3a663f260661e12bf78cccfedcec0b56836a014782d8f6173e5bac",
       "dossier_doc_slots": [
         [
@@ -164,13 +125,21 @@
       ]
     },
     {
+      "path": "README.md",
+      "source_sha256": "cee0ecbbe60f0bc17b833fa65514e7fc94e866fa944220ddcabc923783837d09",
+      "source_lines": 50,
+      "reader_sha256": "03420e90fa3d80fd49d06812f6c64ec1f1ec45171dc64b4b2702cc0358a80681",
+      "reader_lines": 52,
+      "summary": "reader checksum note added"
+    },
+    {
       "path": "SecondNumericalIndexCKL2AndItsDual.lean",
-      "source_sha256": "85aed3dd4c102e6ee6180a169f4f47b1f8c3d9ffb356f443cebecb195ee35961",
-      "source_lines": 32,
+      "source_sha256": "aa62bc6712a5ea9fea213d5bb87703f4493f604c7e5cd68fa4d1af53beb787ce",
+      "source_lines": 33,
       "reader_sha256": "aa62bc6712a5ea9fea213d5bb87703f4493f604c7e5cd68fa4d1af53beb787ce",
       "reader_lines": 33,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
       "dossier_sha256": "85aed3dd4c102e6ee6180a169f4f47b1f8c3d9ffb356f443cebecb195ee35961",
-      "summary": "comment-only docstring clarification (Prop. 5.1 / Lemma 5.2 attribution)",
       "dossier_code_sha256": "3dc244bf9e9710963d9e2c3e8f62105c859585bf7df3672b2a60d728c3b55929",
       "dossier_doc_slots": [
         [
@@ -181,13 +150,249 @@
       ]
     },
     {
+      "path": "SecondNumericalIndexCKL2AndItsDual/Basic.lean",
+      "source_sha256": "36773d9996d94bf426f4631c50f46d8e857b7e7caae4bf9df96134f9f4bf969c",
+      "source_lines": 572,
+      "reader_sha256": "36773d9996d94bf426f4631c50f46d8e857b7e7caae4bf9df96134f9f4bf969c",
+      "reader_lines": 572,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "8668e8c8cb607490083663c6e309adaae8493453530fcdd0476d3592068a7c3f",
+      "dossier_code_sha256": "a0bda2f43effdb66f25bca21cb261e7a616b27b367b21ee939b615994b72e2fe",
+      "dossier_doc_slots": [
+        [
+          11,
+          false,
+          "mod_doc"
+        ],
+        [
+          150,
+          false,
+          "decl_doc"
+        ],
+        [
+          200,
+          false,
+          "decl_doc"
+        ],
+        [
+          298,
+          false,
+          "decl_doc"
+        ],
+        [
+          315,
+          false,
+          "decl_doc"
+        ],
+        [
+          366,
+          false,
+          "decl_doc"
+        ],
+        [
+          467,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "SecondNumericalIndexCKL2AndItsDual/ContinuousMapLower.lean",
+      "source_sha256": "6f431a6c834f8172dae16c21d322a5e56f79cece6abc3d491c453784cbe2fc87",
+      "source_lines": 823,
+      "reader_sha256": "6f431a6c834f8172dae16c21d322a5e56f79cece6abc3d491c453784cbe2fc87",
+      "reader_lines": 823,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "264ba56c972630c410cfdc26c378835a87aabd306e1b80a839ac104a1798b123",
+      "dossier_code_sha256": "00119d41b9ed738f3230263240d281de55741b82243aa52cf065f636b5f30651",
+      "dossier_doc_slots": [
+        [
+          12,
+          false,
+          "mod_doc"
+        ],
+        [
+          34,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          88,
+          false,
+          "decl_doc"
+        ],
+        [
+          210,
+          false,
+          "decl_doc"
+        ],
+        [
+          229,
+          false,
+          "decl_doc"
+        ],
+        [
+          276,
+          false,
+          "decl_doc"
+        ],
+        [
+          286,
+          false,
+          "decl_doc"
+        ],
+        [
+          295,
+          false,
+          "decl_doc"
+        ],
+        [
+          297,
+          false,
+          "decl_doc"
+        ],
+        [
+          323,
+          false,
+          "decl_doc"
+        ],
+        [
+          335,
+          false,
+          "decl_doc"
+        ],
+        [
+          376,
+          false,
+          "decl_doc"
+        ],
+        [
+          387,
+          false,
+          "decl_doc"
+        ],
+        [
+          427,
+          false,
+          "decl_doc"
+        ],
+        [
+          447,
+          false,
+          "decl_doc"
+        ],
+        [
+          521,
+          false,
+          "decl_doc"
+        ],
+        [
+          669,
+          false,
+          "decl_doc"
+        ],
+        [
+          707,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
+      "path": "SecondNumericalIndexCKL2AndItsDual/ContinuousMapSharp.lean",
+      "source_sha256": "ccbd5dfc078e7ca2aa66cd778e531e4dd90233c96b038209e0b13357558e8eb7",
+      "source_lines": 738,
+      "reader_sha256": "ccbd5dfc078e7ca2aa66cd778e531e4dd90233c96b038209e0b13357558e8eb7",
+      "reader_lines": 738,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "db6f9f850a418cc21b68f21e5713649603179fdbcc0de59088eb987b2f06777a",
+      "dossier_code_sha256": "a85bdcb23112cc3a087c2c59b33a2104517ceaa24c28d1bbc57e2bc222f4258d",
+      "dossier_doc_slots": [
+        [
+          17,
+          false,
+          "mod_doc"
+        ],
+        [
+          20,
+          false,
+          "decl_doc"
+        ],
+        [
+          22,
+          false,
+          "decl_doc"
+        ],
+        [
+          36,
+          false,
+          "decl_doc"
+        ],
+        [
+          89,
+          false,
+          "decl_doc"
+        ],
+        [
+          105,
+          false,
+          "decl_doc"
+        ],
+        [
+          127,
+          false,
+          "decl_doc"
+        ],
+        [
+          189,
+          false,
+          "decl_doc"
+        ],
+        [
+          208,
+          false,
+          "decl_doc"
+        ],
+        [
+          369,
+          false,
+          "decl_doc"
+        ],
+        [
+          581,
+          false,
+          "decl_doc"
+        ],
+        [
+          605,
+          false,
+          "decl_doc"
+        ],
+        [
+          613,
+          false,
+          "decl_doc"
+        ],
+        [
+          632,
+          false,
+          "decl_doc"
+        ]
+      ]
+    },
+    {
       "path": "SecondNumericalIndexCKL2AndItsDual/DualAndProblem94.lean",
-      "source_sha256": "4b0296bac4dd1c37f93a65c7d642588bfaa97e193f0f93d2ed79bc14493d9354",
+      "source_sha256": "69ae5535df1c0cb226818e9d9491a5509e1189edc62dedf93840d6eed63e1179",
       "source_lines": 1245,
       "reader_sha256": "69ae5535df1c0cb226818e9d9491a5509e1189edc62dedf93840d6eed63e1179",
       "reader_lines": 1245,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
       "dossier_sha256": "4b0296bac4dd1c37f93a65c7d642588bfaa97e193f0f93d2ed79bc14493d9354",
-      "summary": "comment-only docstring clarification (Prop. 5.1 / Lemma 5.2 attribution)",
       "dossier_code_sha256": "40f4de572d99e2dbc66ce156cabcead5bd60fa51df925a6922504f93db546712",
       "dossier_doc_slots": [
         [
@@ -278,62 +483,72 @@
       ]
     },
     {
-      "path": "SecondNumericalIndexCKL2AndItsDual/ContinuousMapSharp.lean",
-      "dossier_sha256": "db6f9f850a418cc21b68f21e5713649603179fdbcc0de59088eb987b2f06777a",
-      "reader_sha256": "ccbd5dfc078e7ca2aa66cd778e531e4dd90233c96b038209e0b13357558e8eb7",
-      "reader_lines": 738,
-      "source_sha256": "db6f9f850a418cc21b68f21e5713649603179fdbcc0de59088eb987b2f06777a",
-      "source_lines": 738,
-      "summary": "comment-only docstring clarification (C(K, C)_R realification)",
-      "dossier_code_sha256": "a85bdcb23112cc3a087c2c59b33a2104517ceaa24c28d1bbc57e2bc222f4258d",
+      "path": "SecondNumericalIndexCKL2AndItsDual/Ell1Lower.lean",
+      "source_sha256": "8b484cd616c39f96c79901e8c24d881822b2aa4b055028ecffc9bea370673259",
+      "source_lines": 670,
+      "reader_sha256": "8b484cd616c39f96c79901e8c24d881822b2aa4b055028ecffc9bea370673259",
+      "reader_lines": 670,
+      "summary": "Comments edited after the audit; Lean code unchanged.",
+      "dossier_sha256": "f1264c815d9af8ea06dac533fe39907431e9e4b5b3a5f706da9ce6bf5171428b",
+      "dossier_code_sha256": "151e5a864ee568d84044689fd2a1f3dbb3784e77dd813780d317868bcaf84836",
       "dossier_doc_slots": [
         [
-          17,
+          10,
           false,
           "mod_doc"
         ],
         [
-          20,
+          24,
           false,
           "decl_doc"
         ],
         [
-          22,
+          52,
           false,
           "decl_doc"
         ],
         [
-          36,
+          95,
           false,
           "decl_doc"
         ],
         [
-          89,
+          141,
           false,
           "decl_doc"
         ],
         [
-          105,
+          159,
           false,
           "decl_doc"
         ],
         [
-          127,
+          182,
           false,
           "decl_doc"
         ],
         [
-          189,
+          214,
           false,
           "decl_doc"
         ],
         [
-          208,
+          293,
           false,
           "decl_doc"
         ],
         [
-          369,
+          482,
+          false,
+          "decl_doc"
+        ],
+        [
+          491,
+          false,
+          "decl_doc"
+        ],
+        [
+          548,
           false,
           "decl_doc"
         ],
@@ -341,23 +556,32 @@
           581,
           false,
           "decl_doc"
-        ],
-        [
-          605,
-          false,
-          "decl_doc"
-        ],
-        [
-          613,
-          false,
-          "decl_doc"
-        ],
-        [
-          632,
-          false,
-          "decl_doc"
         ]
       ]
+    },
+    {
+      "path": "SecondNumericalIndexCKL2AndItsDual/fidelity.json",
+      "source_sha256": "34c5dce2fe8d1cebabdeeae4a570f76fd84a11b17ae9376ca7e01ba27e18a001",
+      "source_lines": 282,
+      "reader_sha256": "2f6a62f2066aceecd397a6899040b632220311f5429a11dc65ebce6b02fa79cd",
+      "reader_lines": 264,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "SecondNumericalIndexCKL2AndItsDual/receipt.json",
+      "source_sha256": "1c6cd6e84c2c1572dd4d42753c97a445f64546b8607165daae939facecd94db6",
+      "source_lines": 2186,
+      "reader_sha256": "ba2eab055ebc62abf3b91771ce5cf9c27ccb5996f2543d8d0aab34aea689b9da",
+      "reader_lines": 1949,
+      "summary": "standalone reader metadata export"
+    },
+    {
+      "path": "formalization.yaml",
+      "source_sha256": "c5e0e103f6c7e193df3423da92bfc7092ecee97abc1d8a0dc4099fcb17633f0f",
+      "source_lines": 414,
+      "reader_sha256": "0e6105e0199fe7d8275d3773ea00fa157250b6a0d9db10a4250415569e4b2144",
+      "reader_lines": 394,
+      "summary": "standalone reader metadata export"
     }
   ]
 }

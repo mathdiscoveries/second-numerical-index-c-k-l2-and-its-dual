@@ -1,284 +1,264 @@
 {
   "schema_version": 2,
-  "target": "SecondNumericalIndexCKL2AndItsDual",
-  "spec_module": "Challenge",
-  "sources_sha256": "3bd1f6611d4622f0f9fc348b4a9e442b065cb5dc415de4c67ebf825d98ea66f7",
-  "verdict": "PASS",
-  "blocking_reds": 0,
+  "discipline": "pure-math",
+  "sources_sha256": "b1bb2ad8358e14741efb63c1bd3ef2b7d54594682ce402a4529682ac471e47a7",
   "scope": {
     "axiom_reports": 98,
     "specification_definitions": 9,
     "compared_theorems": 12,
     "supporting": 86,
-    "note": "axiom_reports counts the 98 standalone #print axioms theorem queries in SecondNumericalIndexCKL2AndItsDual/Verify.lean (12 compared theorems + 86 supporting public theorems); the 9 specification definitions, helper definitions, and compiler-generated auxiliary declarations such as *.eq_1 lack standalone #print axioms queries, and the 29 Sanity.lean declarations (11 hypothesis-satisfiability witnesses + 18 calibration tests) are checked separately by the kernel sanity audit. In the binary main/supporting schema below, role='main' (is_main=true, 10 entries) deliberately groups the 8 main theorems together with the 2 direct corollaries (C4 and C5), while role='supporting' (2 entries: C8 and C12) marks the 2 supporting results, matching the published breakdown (8 main theorems, 2 direct corollaries, 2 supporting results)."
+    "note": "SecondNumericalIndexCKL2AndItsDual/Verify.lean runs #print axioms on 98 declarations: the 12 compared theorems and 86 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit."
   },
-  "external_hypotheses": [],
   "claims": [
     {
-      "claim_id": "C1",
       "id": "C1",
+      "claim_id": "C1",
       "is_main": true,
-      "role": "main",
-      "informal_statement": "For every nonempty compact Hausdorff space K and every integer d \u2265 2, the second numerical index satisfies n'(C(K, \u2113\u2082\u1d48)) \u2265 1/2.",
+      "informal_statement": "For every nonempty compact Hausdorff space K and every integer d ≥ 2, the second numerical index satisfies n'(C(K, ℓ₂ᵈ)) ≥ 1/2.",
       "lean_theorem": "SecondNumericalIndexCKL2AndItsDual.secondNumericalIndex_continuousMap_ge_half",
       "lean_statement_sha256": "19386dee05149dcb972c596fd006a888f41b43822656f812d2612dfebbadae21",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "SecondNumericalIndexCKL2AndItsDual.secondNumericalIndex_continuousMap_ge_half_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "CompactSpace, T2Space and Nonempty give precisely the stated conditions on K, including finite K. Fin d indexes the real Euclidean fibre for every d ≥ 2. The projection estimate gives q(T) ≤ 2v(T), hence the stated lower bound on the quotient unit sphere.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SecondNumericalIndexCKL2AndItsDual.secondNumericalIndex_continuousMap_ge_half_nonvacuous"
     },
     {
-      "claim_id": "C2",
       "id": "C2",
+      "claim_id": "C2",
       "is_main": true,
-      "role": "main",
-      "informal_statement": "For every nonempty compact Hausdorff space K and every integer d \u2265 2, letting H = \u2113\u2082\u1d48 and X = C(K, H), there exists a bounded real-linear operator P : L(X) \u2192 L(X) with \u2016P(T)\u2016 \u2264 \u2016T\u2016 for every T (equivalently \u2016P\u2016 \u2264 1), v(P(T)) = 0 for every T, P(T) = T whenever v(T) = 0, and \u2016T - P(T)\u2016 \u2264 2 v(T) for every T \u2208 L(X); moreover, an operator T \u2208 L(X) satisfies v(T) = 0 if and only if there exists a continuous map L \u2208 C(K, L(H)) with L(t) skew-adjoint for every t \u2208 K and (Tx)(t) = L(t)(x(t)) for all x \u2208 X and t \u2208 K.",
+      "informal_statement": "For every nonempty compact Hausdorff space K and every integer d ≥ 2, letting H = ℓ₂ᵈ and X = C(K, H), there exists a bounded real-linear operator P : L(X) → L(X) with ‖P(T)‖ ≤ ‖T‖ for every T (equivalently ‖P‖ ≤ 1), v(P(T)) = 0 for every T, P(T) = T whenever v(T) = 0, and ‖T - P(T)‖ ≤ 2 v(T) for every T ∈ L(X); moreover, an operator T ∈ L(X) satisfies v(T) = 0 if and only if there exists a continuous map L ∈ C(K, L(H)) with L(t) skew-adjoint for every t ∈ K and (Tx)(t) = L(t)(x(t)) for all x ∈ X and t ∈ K.",
       "lean_theorem": "SecondNumericalIndexCKL2AndItsDual.continuousMap_skew_projection",
       "lean_statement_sha256": "386ec53e3858254aab2c802989a1e547145a64e67b02c2caf665a74ca5065be8",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "SecondNumericalIndexCKL2AndItsDual.continuousMap_skew_projection_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "One bounded real-linear P works for all T. Its norm bound holds pointwise, its values have radius zero, it fixes every such operator and the residual is at most 2v(T). Range and fixation imply idempotence. The separate equivalence uses a single operator-norm continuous skew field for each T, acting at every x and t.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SecondNumericalIndexCKL2AndItsDual.continuousMap_skew_projection_nonvacuous"
     },
     {
-      "claim_id": "C3",
       "id": "C3",
+      "claim_id": "C3",
       "is_main": true,
-      "role": "main",
-      "informal_statement": "For every compact Hausdorff space K containing a non-isolated G_\u03b4 point t\u2080 \u2208 K and every integer d \u2265 2, the second numerical indices satisfy n'(C(K, \u2113\u2082\u1d48)) = 1/2 and n'(C(K, \u2102)_\u211d) = 1/2 (regarding C(K, \u2102) as a real Banach space).",
+      "informal_statement": "For every compact Hausdorff space K containing a non-isolated G_δ point t₀ ∈ K and every integer d ≥ 2, the second numerical indices satisfy n'(C(K, ℓ₂ᵈ)) = 1/2 and n'(C(K, ℂ)_ℝ) = 1/2 (regarding C(K, ℂ) as a real Banach space).",
       "lean_theorem": "SecondNumericalIndexCKL2AndItsDual.secondNumericalIndex_continuousMap_eq_half",
       "lean_statement_sha256": "86481f389a024935911d254735c1cadc16e9aa8faabf6d31053e7dcf5f6197db",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "SecondNumericalIndexCKL2AndItsDual.secondNumericalIndex_continuousMap_eq_half_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "The supplied point has a non-open Gδ singleton and witnesses nonemptiness. The result is independent of the choice of point. The alternating construction gives q(T) = 2 and v(T) ≤ 1. Together with the lower bound this gives equality for each d ≥ 2. A real isometry from the plane gives the second equality for complex-valued functions.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SecondNumericalIndexCKL2AndItsDual.secondNumericalIndex_continuousMap_eq_half_nonvacuous"
     },
     {
-      "claim_id": "C4",
       "id": "C4",
+      "claim_id": "C4",
       "is_main": true,
-      "role": "main",
-      "informal_statement": "For every infinite compact metric space K and every integer d \u2265 2, the second numerical indices satisfy n'(C(K, \u2113\u2082\u1d48)) = 1/2 and n'(C(K, \u2102)_\u211d) = 1/2 (regarding C(K, \u2102) as a real Banach space).",
+      "informal_statement": "For every infinite compact metric space K and every integer d ≥ 2, the second numerical indices satisfy n'(C(K, ℓ₂ᵈ)) = 1/2 and n'(C(K, ℂ)_ℝ) = 1/2 (regarding C(K, ℂ) as a real Banach space).",
       "lean_theorem": "SecondNumericalIndexCKL2AndItsDual.secondNumericalIndex_continuousMap_metrizable_eq_half",
       "lean_statement_sha256": "3cb250224d9ac48f29067bf288527c9c9982f84e389f2524fa61f8d855432aa1",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "SecondNumericalIndexCKL2AndItsDual.secondNumericalIndex_continuousMap_metrizable_eq_half_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "MetricSpace, CompactSpace and Infinite are the hypotheses on K. A non-isolated point exists by compactness and infinitude, and shrinking balls exhibit its singleton as Gδ. Lean returns both equalities for the Euclidean and underlying real complex-valued spaces.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SecondNumericalIndexCKL2AndItsDual.secondNumericalIndex_continuousMap_metrizable_eq_half_nonvacuous"
     },
     {
-      "claim_id": "C5",
       "id": "C5",
+      "claim_id": "C5",
       "is_main": true,
-      "role": "main",
-      "informal_statement": "For every countably infinite compact Hausdorff space K and every integer d \u2265 2, the second numerical indices satisfy n'(C(K, \u2113\u2082\u1d48)) = 1/2 and n'(C(K, \u2102)_\u211d) = 1/2 (regarding C(K, \u2102) as a real Banach space).",
+      "informal_statement": "For every countably infinite compact Hausdorff space K and every integer d ≥ 2, the second numerical indices satisfy n'(C(K, ℓ₂ᵈ)) = 1/2 and n'(C(K, ℂ)_ℝ) = 1/2 (regarding C(K, ℂ) as a real Banach space).",
       "lean_theorem": "SecondNumericalIndexCKL2AndItsDual.secondNumericalIndex_continuousMap_countable_eq_half",
       "lean_statement_sha256": "bf48ef20a921bcb37b49cbd03ec9c56b3ac1b3c01089b032e0b10c4dc97ed064",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "SecondNumericalIndexCKL2AndItsDual.secondNumericalIndex_continuousMap_countable_eq_half_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "Countable and Infinite together give countable infinitude. Compactness supplies a non-isolated point and the Hausdorff condition makes the complements of other singletons open. Their countable intersection permits application of the sharp result to both spaces.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SecondNumericalIndexCKL2AndItsDual.secondNumericalIndex_continuousMap_countable_eq_half_nonvacuous"
     },
     {
-      "claim_id": "C6",
       "id": "C6",
+      "claim_id": "C6",
       "is_main": true,
-      "role": "main",
-      "informal_statement": "For every nonempty index set \u0393 and every integer d \u2265 2, the second numerical index satisfies n'(\u2113\u2081(\u0393, \u2113\u2082\u1d48)) \u2265 1/\u221a2.",
+      "informal_statement": "For every nonempty index set Γ and every integer d ≥ 2, the second numerical index satisfies n'(ℓ₁(Γ, ℓ₂ᵈ)) ≥ 1/√2.",
       "lean_theorem": "SecondNumericalIndexCKL2AndItsDual.secondNumericalIndex_ell1_ge_inv_sqrt_two",
       "lean_statement_sha256": "31b782af5aa9d3ec81b770af742bd8caa1451a4b15cd6ba92e46b82b5c0a5586",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "SecondNumericalIndexCKL2AndItsDual.secondNumericalIndex_ell1_ge_inv_sqrt_two_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "The exponent 1 in lp gives absolutely summable Euclidean families on any nonempty Γ. No countability assumption occurs. The skew diagonal bounds the quotient distance by √2 times the radius, which gives the real lower bound 1/√2 for every d ≥ 2.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SecondNumericalIndexCKL2AndItsDual.secondNumericalIndex_ell1_ge_inv_sqrt_two_nonvacuous"
     },
     {
-      "claim_id": "C7",
       "id": "C7",
+      "claim_id": "C7",
       "is_main": true,
-      "role": "main",
-      "informal_statement": "For every nonempty index set \u0393 and every integer d \u2265 2, letting H = \u2113\u2082\u1d48 and Y = \u2113\u2081(\u0393, H), for every U \u2208 L(Y) there exists W \u2208 L(Y) with v(W) = 0 and \u2016U - W\u2016 \u2264 \u221a2 v(U); moreover, an operator U \u2208 L(Y) satisfies v(U) = 0 if and only if there exists a uniformly bounded family (L_j)_{j \u2208 \u0393} of skew-adjoint operators on H such that (Uy)_j = L_j(y_j) for all y \u2208 Y and j \u2208 \u0393.",
+      "informal_statement": "For every nonempty index set Γ and every integer d ≥ 2, letting H = ℓ₂ᵈ and Y = ℓ₁(Γ, H), for every U ∈ L(Y) there exists W ∈ L(Y) with v(W) = 0 and ‖U - W‖ ≤ √2 v(U); moreover, an operator U ∈ L(Y) satisfies v(U) = 0 if and only if there exists a uniformly bounded family (L_j)_{j ∈ Γ} of skew-adjoint operators on H such that (Uy)_j = L_j(y_j) for all y ∈ Y and j ∈ Γ.",
       "lean_theorem": "SecondNumericalIndexCKL2AndItsDual.ell1_skew_characterization",
       "lean_statement_sha256": "dc62fb7280ca8b0b987a6384baf99f9106eacf29a574291a1e18838af5123e30",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "SecondNumericalIndexCKL2AndItsDual.ell1_skew_characterization_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "Each U has its own W of radius zero with the specified √2 residual bound. The second conjunct proves both implications for every U. A single real C bounds all block norms, each block obeys the skew identity, and the coordinate formula holds for every y and j.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SecondNumericalIndexCKL2AndItsDual.ell1_skew_characterization_nonvacuous"
     },
     {
-      "claim_id": "C8",
       "id": "C8",
+      "claim_id": "C8",
       "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For every real normed space X and every bounded linear operator T \u2208 L(X), the Banach-space adjoint satisfies v(T*) = v(T).",
+      "informal_statement": "For every real normed space X and every bounded linear operator T ∈ L(X), the Banach-space adjoint satisfies v(T*) = v(T).",
       "lean_theorem": "SecondNumericalIndexCKL2AndItsDual.numericalRadius_dualOp",
       "lean_statement_sha256": "a16e84786caa8d2dabfc478484481680c6512e6c312f3ba2c65f87b08ade2a2b",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "SecondNumericalIndexCKL2AndItsDual.numericalRadius_dualOp_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "dualOp_apply gives (T* f)(x) = f(Tx). The equality uses the full continuous real dual and its own norming pairs on the left. It requires neither completeness nor nontriviality of X and includes the zero space with both radii zero.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SecondNumericalIndexCKL2AndItsDual.numericalRadius_dualOp_nonvacuous"
     },
     {
-      "claim_id": "C9",
       "id": "C9",
+      "claim_id": "C9",
       "is_main": true,
-      "role": "main",
-      "informal_statement": "For X = C(OnePoint \u2115, \u2113\u2082\u00b2), we have n'(X) = 1/2, n'(X*) \u2265 1/\u221a2, n'(X) < n'(X*), and there exists a bounded linear operator T \u2208 L(X) such that \u2016T* + Z(X*)\u2016 = 1 and \u2016T + Z(X)\u2016 = 2.",
+      "informal_statement": "For X = C(OnePoint ℕ, ℓ₂²), we have n'(X) = 1/2, n'(X*) ≥ 1/√2, n'(X) < n'(X*), and there exists a bounded linear operator T ∈ L(X) such that ‖T* + Z(X*)‖ = 1 and ‖T + Z(X)‖ = 2.",
       "lean_theorem": "SecondNumericalIndexCKL2AndItsDual.klmm_problem_9_4_negative",
       "lean_statement_sha256": "35262518d4e1ffcc6313cc4c3cfd87e345954d8b3631a398c5d59a1df9af45f7",
-      "witness_coverage": "inapplicable",
-      "nonvacuous_witness": null,
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "The closed statement fixes OnePoint ℕ and the real Euclidean plane. It gives the primal value, the dual lower bound and strict separation. The same alternating operator T has q(T) = 2 and q(T*) = 1, with the latter infimum over all radius-zero operators on the dual.",
+      "witness_coverage": "inapplicable"
     },
     {
-      "claim_id": "C10",
       "id": "C10",
+      "claim_id": "C10",
       "is_main": true,
-      "role": "main",
-      "informal_statement": "For every countably infinite compact Hausdorff space K and every integer d \u2265 2, letting H = \u2113\u2082\u1d48 and X = C(K, H), the dual X* is linearly isometrically isomorphic to \u2113\u2081(K, H), n'(X) = 1/2, n'(X*) \u2265 1/\u221a2, and n'(X) < n'(X*).",
+      "informal_statement": "For every countably infinite compact Hausdorff space K and every integer d ≥ 2, letting H = ℓ₂ᵈ and X = C(K, H), the dual X* is linearly isometrically isomorphic to ℓ₁(K, H), n'(X) = 1/2, n'(X*) ≥ 1/√2, and n'(X) < n'(X*).",
       "lean_theorem": "SecondNumericalIndexCKL2AndItsDual.klmm_problem_9_4_countable_compact",
       "lean_statement_sha256": "edaf202ccbce31a44fb34e6334d812e66960faf619f6429e5bcd3cf416456c74",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "SecondNumericalIndexCKL2AndItsDual.klmm_problem_9_4_countable_compact_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "For each countably infinite compact Hausdorff K and d ≥ 2, Nonempty packages a surjective real-linear isometry from the continuous dual onto the full ℓ₁ space indexed by K. Lean gives the primal equality, the dual bound and the strict comparison together.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SecondNumericalIndexCKL2AndItsDual.klmm_problem_9_4_countable_compact_nonvacuous"
     },
     {
-      "claim_id": "C11",
       "id": "C11",
+      "claim_id": "C11",
       "is_main": true,
-      "role": "main",
-      "informal_statement": "For every integer d \u2265 2, letting H = \u2113\u2082\u1d48, X = C(OnePoint \u2115, H), and X\u2080 = c\u2080(H), the spaces X and X\u2080 are boundedly linearly isomorphic, X\u2080* is linearly isometrically isomorphic to \u2113\u2081(\u2115, H), X\u2080* is linearly isometrically isomorphic to X*, n'(X\u2080*) \u2264 n'(X\u2080), n'(X\u2080) \u2265 1/\u221a2, and n'(X) < n'(X\u2080).",
+      "informal_statement": "For every integer d ≥ 2, letting H = ℓ₂ᵈ, X = C(OnePoint ℕ, H), and X₀ = c₀(H), the spaces X and X₀ are boundedly linearly isomorphic, X₀* is linearly isometrically isomorphic to ℓ₁(ℕ, H), X₀* is linearly isometrically isomorphic to X*, n'(X₀*) ≤ n'(X₀), n'(X₀) ≥ 1/√2, and n'(X) < n'(X₀).",
       "lean_theorem": "SecondNumericalIndexCKL2AndItsDual.secondNumericalIndex_c0_contrast",
       "lean_statement_sha256": "e8bdf5ab98b50c0de6ddb20148c97f935b0eb6fcb4f22485c210eee5b27d37ea",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "SecondNumericalIndexCKL2AndItsDual.secondNumericalIndex_c0_contrast_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "The kernel of evaluation at ∞ carries the inherited norm. The primal equivalence is continuous and real-linear in both directions. Both dual equivalences are surjective linear isometries with the stated targets. Lean proves n′(X₀*) ≤ n′(X₀), the lower bound for X₀ and the strict comparison with X in the stated directions.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SecondNumericalIndexCKL2AndItsDual.secondNumericalIndex_c0_contrast_nonvacuous"
     },
     {
-      "claim_id": "C12",
       "id": "C12",
+      "claim_id": "C12",
       "is_main": false,
-      "role": "supporting",
-      "informal_statement": "For every integer d \u2265 2 and H = \u2113\u2082\u1d48, there is no bounded linear projection on \u2113\u221e(\u2115, \u211d) onto the subspace of vanishing sequences, no bounded linear projection on \u2113\u221e(OnePoint \u2115, H) onto the subspace of convergent sequences, and no bounded linear projection on \u2113\u221e(\u2115, H) onto the subspace of vanishing sequences.",
+      "informal_statement": "For every integer d ≥ 2 and H = ℓ₂ᵈ, there is no bounded linear projection on ℓ∞(ℕ, ℝ) onto the subspace of vanishing sequences, no bounded linear projection on ℓ∞(OnePoint ℕ, H) onto the subspace of convergent sequences, and no bounded linear projection on ℓ∞(ℕ, H) onto the subspace of vanishing sequences.",
       "lean_theorem": "SecondNumericalIndexCKL2AndItsDual.no_bounded_projection_ellInf_to_c0_and_c",
       "lean_statement_sha256": "e6736d7835568bb87c45e4eba0deaeaacf60f6f449ac5a52e1b93c727a7b4d38",
-      "witness_coverage": "required",
-      "nonvacuous_witness": "SecondNumericalIndexCKL2AndItsDual.no_bounded_projection_ellInf_to_c0_and_c_nonvacuous",
       "fidelity": "exact",
-      "counts_as_lean": true
+      "counts_as_lean": true,
+      "justification": "Each negated existential excludes a bounded real-linear endomorphism taking values in the specified subspace and fixing it pointwise. These clauses characterize projections onto that subspace. The scalar and vector vanishing cases use ℕ. For the convergent case the limit must equal the given ∞ coordinate in the OnePoint ℕ family.",
+      "witness_coverage": "required",
+      "nonvacuous_witness": "SecondNumericalIndexCKL2AndItsDual.no_bounded_projection_ellInf_to_c0_and_c_nonvacuous"
     }
   ],
   "footgun_signoffs": [
     {
       "declaration": "SecondNumericalIndexCKL2AndItsDual.continuousMap_skew_projection",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "T and P T belong to the additive group of bounded real-linear operators on C(K,H). The residual acts as x \u21a6 Tx \u2212 (P T)x, so no natural subtraction occurs."
+      "justification": "T and P(T) act on C(K,H). Their difference inside the norm is subtraction in the real space of bounded operators, so truncation cannot occur."
     },
     {
       "declaration": "SecondNumericalIndexCKL2AndItsDual.ell1_skew_characterization",
       "kind": "junk_value_api",
-      "status": "safe",
-      "justification": "The residual coefficient is the real square root of the fixed positive number 2. It is positive for every U and \u0393."
+      "justification": "The coefficient in the residual estimate is Real.sqrt 2. The radicand is positive, so this is the positive square root."
     },
     {
       "declaration": "SecondNumericalIndexCKL2AndItsDual.ell1_skew_characterization",
       "kind": "nat_truncating_sub",
-      "status": "safe",
-      "justification": "U and W are bounded real-linear endomorphisms of \u2113\u2081(\u0393,H). Their difference is U + (\u2212W) in that vector space, with no truncation."
+      "justification": "U and W are bounded endomorphisms of the same ℓ₁ space. The norm measures their difference in that real vector space, where subtraction has no truncation."
     },
     {
       "declaration": "SecondNumericalIndexCKL2AndItsDual.klmm_problem_9_4_countable_compact",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "The primal half and dual reciprocal use real division by 2 and \u221a2 respectively. Both denominators are strictly positive for every K."
+      "justification": "The primal equality and dual estimate use real division by 2 and by √2 respectively. Both denominators are strictly positive for every K and d."
     },
     {
       "declaration": "SecondNumericalIndexCKL2AndItsDual.klmm_problem_9_4_countable_compact",
       "kind": "junk_value_api",
-      "status": "safe",
-      "justification": "The dual estimate uses only Real.sqrt 2. The radicand is positive and the root is nonzero independently of K and d."
+      "justification": "The dual estimate takes the real square root of 2. Real.sqrt_pos gives strict positivity independently of the compact space."
     },
     {
       "declaration": "SecondNumericalIndexCKL2AndItsDual.klmm_problem_9_4_negative",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Both ratios for c(\u2113\u2082\u00b2) and its dual are in \u211d. The divisors 2 and \u221a2 are positive. The quotient norms themselves are distances."
+      "justification": "The fixed-space comparison uses 1/2 and 1/√2 in ℝ. The denominators are positive constants, as used in half_lt_inv_sqrt_two."
     },
     {
       "declaration": "SecondNumericalIndexCKL2AndItsDual.klmm_problem_9_4_negative",
       "kind": "junk_value_api",
-      "status": "safe",
-      "justification": "The dual bound on c(\u2113\u2082\u00b2)* uses the positive root of 2. No variable or potentially negative input enters the root."
+      "justification": "The square root in the dual lower bound has radicand 2, so it gives the positive real √2 even for this fixed dimension."
     },
     {
       "declaration": "SecondNumericalIndexCKL2AndItsDual.numericalRadius",
       "kind": "junk_value_api",
-      "status": "safe",
-      "justification": "Every evaluation satisfies 0 \u2264 |f(Tx)| \u2264 \u2016f\u2016 \u2016T\u2016 \u2016x\u2016 = \u2016T\u2016. Normalization and Hahn\u2013Banach give a pair on nontrivial X. On subsingleton X the real empty supremum is zero on both X and its dual in C8."
+      "justification": "normingPair_apply_le bounds every tested value by ‖T‖. exists_normingPair supplies a pair on nontrivial spaces. On the zero space there is no unit vector and Real.sSup_empty gives the stipulated radius zero."
     },
     {
       "declaration": "SecondNumericalIndexCKL2AndItsDual.quotientNorm",
       "kind": "junk_value_api",
-      "status": "safe",
-      "justification": "K = 0 has radius zero even on the zero space, so the set contains \u2016T\u2016. Each distance is nonnegative. The infimum requires no minimizer."
+      "justification": "The distance set is bounded below by zero because its elements are norms. The zero operator has radius zero by numericalRadius_zero and contributes ‖T‖, so the infimum is over a nonempty set."
     },
     {
       "declaration": "SecondNumericalIndexCKL2AndItsDual.secondNumericalIndex",
       "kind": "junk_value_api",
-      "status": "safe",
-      "justification": "Radii are nonnegative. On nontrivial X a norming pair gives v(I) = 1, hence 1 \u2264 q(I) \u2264 \u2016I\u2016 = 1. All index claims concern nontrivial spaces. Only on the zero space is the sphere empty with real infimum zero."
+      "justification": "All radii are nonnegative. quotientNorm_id puts the identity on the quotient unit sphere of every nontrivial space. The index claims concern nontrivial spaces, as witnessed by constants, single coordinates, spikes or dual isometries. The empty infimum on the zero space would give zero and plays no role in those claims."
     },
     {
       "declaration": "SecondNumericalIndexCKL2AndItsDual.secondNumericalIndex_c0_contrast",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "The lower bound on the inherited c\u2080 normed space divides real 1 by \u221a2 > 0. No dimension or index occurs in the denominator."
+      "justification": "The c₀ lower bound divides the real unit by √2. Strict positivity of √2 rules out division by zero."
     },
     {
       "declaration": "SecondNumericalIndexCKL2AndItsDual.secondNumericalIndex_c0_contrast",
       "kind": "junk_value_api",
-      "status": "safe",
-      "justification": "The radicand in the bound for c\u2080(H) is the real constant 2 > 0, so its square root is positive for every d."
+      "justification": "Real.sqrt is applied to the positive constant 2 in the c₀ estimate. Its value is strictly positive for all allowed d."
     },
     {
       "declaration": "SecondNumericalIndexCKL2AndItsDual.secondNumericalIndex_continuousMap_countable_eq_half",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "Both index values for countably infinite K are real halves with divisor 2 \u2260 0, including the realification of C(K,\u2102)."
+      "justification": "Each equality on a countably infinite compact Hausdorff space uses the real number 1/2. The denominator is the positive real constant 2 in both occurrences."
     },
     {
       "declaration": "SecondNumericalIndexCKL2AndItsDual.secondNumericalIndex_continuousMap_eq_half",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "At a non-isolated G\u03b4 point each equality uses real 1 divided by positive 2, independently of the choice of point."
+      "justification": "Under the Gδ point hypothesis, both index equalities use real division by 2. The denominator is independent of the point and strictly positive."
     },
     {
       "declaration": "SecondNumericalIndexCKL2AndItsDual.secondNumericalIndex_continuousMap_ge_half",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "The expression (1 / 2 : \u211d) specifies real division explicitly and its denominator is positive."
+      "justification": "The lower bound explicitly annotates 1/2 as a real number, with nonzero denominator 2. There is no integer division."
     },
     {
       "declaration": "SecondNumericalIndexCKL2AndItsDual.secondNumericalIndex_continuousMap_metrizable_eq_half",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "For infinite compact metric K both right sides have real type from the index. Each divisor is 2 > 0."
+      "justification": "For the metric case both index equalities divide 1 by 2 in ℝ. The positive constant denominator is independent of K and d."
     },
     {
       "declaration": "SecondNumericalIndexCKL2AndItsDual.secondNumericalIndex_ell1_ge_inv_sqrt_two",
       "kind": "division_operator",
-      "status": "safe",
-      "justification": "The real \u2113\u2081 index bound divides by \u221a2 > 0, independently of the cardinality of \u0393."
+      "justification": "The ℓ₁ lower bound is the reciprocal of √2 in ℝ. The proof establishes 0 < √2 before clearing this denominator."
     },
     {
       "declaration": "SecondNumericalIndexCKL2AndItsDual.secondNumericalIndex_ell1_ge_inv_sqrt_two",
       "kind": "junk_value_api",
-      "status": "safe",
-      "justification": "Real.sqrt is evaluated at 2 > 0 in the \u2113\u2081 lower bound. Its positive value is suitable for reciprocation."
+      "justification": "The only radicand in the lower bound for ℓ₁ is 2. Real.sqrt_pos applies because 2 is strictly positive."
     }
-  ]
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "external_hypotheses": []
 }

@@ -25,7 +25,7 @@ Proves:
 - Construction of the constant-field operator `C(t) y = (T (const y)) t` and its skew part
   `D(t) = (1/2) (C(t) - C(t)†)`, norm continuity of `t ↦ D(t)`, and contractivity `‖M_D‖ ≤ ‖T‖`;
 - `M_L ∈ Z(C(K, H))` for every continuous skew multiplier `L : C(K, H →L[ℝ] H)`;
-- Spectral-free orthogonal bisector inequality: for unit `u ⊥ w`, setting
+- Spectral-free orthogonal bisector inequality: for symmetric `S = symPart A` and unit `u ⊥ w`, setting
   `e = (u + w) / √2`, `g = (u - w) / √2`,
   `2 ⟪w, (S + skew B) u⟫ = ⟪e, S e⟫ - ⟪g, S g⟫ + ⟪B† e, g⟫ - ⟪B† g, e⟫`;
 - Localized Urysohn bump decomposition yielding `‖T - M_D‖ ≤ 2 v(T)`;
@@ -126,7 +126,7 @@ theorem adjoint_sub_skewPart_eq (A B : EuclideanSpace ℝ (Fin d) →L[ℝ] Eucl
     (isSkewAdjoint_iff_adjoint_eq_neg _).mp (isSkewAdjoint_skewPart B)
   rw [hsym, hskew, sub_neg_eq_add]
 
-/-- Spectral-free orthogonal bisector bound: if `|⟪v, S v⟫| + ‖B† v‖ ≤ V` for all unit `v`,
+/-- Spectral-free orthogonal bisector bound: for `S = symPart A` and `0 ≤ V`, if `|⟪v, S v⟫| + ‖B† v‖ ≤ V` for all unit `v`,
 then `‖(S + skew B) u‖ ≤ |⟪u, S u⟫| + V` for every unit `u`. -/
 theorem norm_sym_add_skew_le {A B : EuclideanSpace ℝ (Fin d) →L[ℝ] EuclideanSpace ℝ (Fin d)} {V : ℝ} (hV : 0 ≤ V)
     (hstate : ∀ v : EuclideanSpace ℝ (Fin d), ‖v‖ = 1 →
@@ -525,7 +525,7 @@ theorem norm_evalInnerDual_eq {t : K} {v : EuclideanSpace ℝ (Fin d)} (hv : ‖
     rw [hval, norm_one] at h
     exact h.trans (mul_le_of_le_one_right (norm_nonneg _) hconst)
 
-/-- Core state inequality (2.2): for a bump `ρ : C(K, ℝ)` with `0 ≤ ρ ≤ 1` and `ρ t = 1`,
+/-- Core state inequality (paper, equation (3)): with `A = localizedOp T ρ t`, for a bump `ρ : C(K, ℝ)` with `0 ≤ ρ ≤ 1` and `ρ t = 1`,
 `|⟪v, symPart A v⟫| + |⟪v, T((1-ρ) z) t⟫| ≤ v(T)` for all unit `v` and `‖z‖ ≤ 1`. -/
 private theorem bump_state_ineq (T : C(K, EuclideanSpace ℝ (Fin d)) →L[ℝ] C(K, EuclideanSpace ℝ (Fin d)))
     {t : K} {ρ : C(K, ℝ)} (hρ01 : ∀ s, 0 ≤ ρ s ∧ ρ s ≤ 1) (hρt : ρ t = 1)
@@ -602,7 +602,7 @@ private theorem bump_state_ineq (T : C(K, EuclideanSpace ℝ (Fin d)) →L[ℝ] 
     rcases abs_cases (inner ℝ v (T (smulField (1 - ρ) z) t)) with ⟨hB, _⟩ | ⟨hB, _⟩ <;>
     linarith
 
-/-- Key residual bound (2.1): `‖T - skewProjection K d T‖ ≤ 2 * numericalRadius T`. -/
+/-- Key residual bound (paper, §3, Step 4): `‖T - skewProjection K d T‖ ≤ 2 * numericalRadius T`. -/
 theorem norm_sub_skewProjection_le [T2Space K]
     (T : C(K, EuclideanSpace ℝ (Fin d)) →L[ℝ] C(K, EuclideanSpace ℝ (Fin d))) :
     ‖T - skewProjection K d T‖ ≤ 2 * numericalRadius T := by
@@ -667,7 +667,7 @@ theorem norm_sub_skewProjection_le [T2Space K]
     change T (smulField ρ (ContinuousMap.const K v)) t +
         T (smulField (1 - ρ) (ContinuousMap.const K v)) t = T (ContinuousMap.const K v) t
     rw [← ContinuousMap.add_apply, ← map_add, hsum]
-  -- Establish (2.3): `|⟪v, symPart A v⟫| + ‖B† v‖ ≤ V` for all unit `v`.
+  -- Establish the consequence of (3) for constant fields: `|⟪v, symPart A v⟫| + ‖B† v‖ ≤ V` for all unit `v`.
   have hstate : ∀ v : EuclideanSpace ℝ (Fin d), ‖v‖ = 1 →
       |inner ℝ v (symPart A v)| + ‖(ContinuousLinearMap.adjoint B) v‖ ≤ V := by
     intro v hv
@@ -692,7 +692,7 @@ theorem norm_sub_skewProjection_le [T2Space K]
         field_simp [hnw0.ne']
       rw [hBw, abs_of_nonneg (norm_nonneg w0)] at h
       exact h
-  -- Apply spectral-free bisector bound (2.4) at `u`.
+  -- Apply spectral-free bisector bound `norm_sym_add_skew_le` at `u`.
   have hbisect := norm_sym_add_skew_le hV hstate hnu
   -- Decomposition: `y = ρ • const(y t) + (1 - ρ) • y + ρ • (y - const(y t))`.
   let rem : C(K, EuclideanSpace ℝ (Fin d)) := smulField ρ (y - ContinuousMap.const K (y t))

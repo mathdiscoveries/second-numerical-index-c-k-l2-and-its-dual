@@ -21,9 +21,9 @@ set_option autoImplicit false
 # Basic Properties of `numericalRadius`, `quotientNorm`, `secondNumericalIndex`, and `dualOp`
 
 Establishes:
-- Seminorm and homogeneity properties of `numericalRadius` and `quotientNorm`;
+- Seminorm properties of `numericalRadius` and nonnegativity, bounds and absolute homogeneity of `quotientNorm`;
 - Isometric invariance `secondNumericalIndex_congr`;
-- Small-`s` criterion (Lemma 1.1) for bounding `numericalRadius`;
+- Small-`s` criterion (paper, §2) for bounding `numericalRadius`;
 - Adjoint norm preservation `norm_dualOp` and elementary adjoint numerical-radius invariance
   `numericalRadius_dualOp : numericalRadius (dualOp T) = numericalRadius T`;
 - KLMM Lemma 5.3 (`secondNumericalIndex_ge_dual_of_skew_surj`).
@@ -195,7 +195,7 @@ theorem secondNumericalIndex_mul_quotientNorm_le (T : X →L[ℝ] X) :
     exact numericalRadius_nonneg T
   · exact (le_div_iff₀ hq).mp (secondNumericalIndex_le_div hq)
 
-/-- Lemma 1.1: Small-`s` quadratic criterion for `numericalRadius T ≤ a`. -/
+/-- Small-`s` quadratic criterion for `numericalRadius T ≤ a`. -/
 theorem numericalRadius_le_of_norm_id_add_smul_le {T : X →L[ℝ] X} {a b : ℝ}
     (ha : 0 ≤ a) (hb : 0 ≤ b)
     (hplus : ∀ s : ℝ, 0 < s →
