@@ -206,6 +206,14 @@ def main():
     plane_checks, max_l1_sq = check_two_plane_probes(e)
 
     total_checks = len(e.checks)
+    # Which part of the script each recorded check belongs to.
+    names = [c["name"] for c in e.checks]
+    n_rounding = sum(n.endswith("_outward") for n in names)
+    n_box1 = sum(n.startswith("box1_") for n in names)
+    n_trunc = sum(n.startswith("trunc_") for n in names)
+    n_iso = sum(n.startswith("iso_") for n in names)
+    assert n_trunc == 5 * n_sizes
+    assert total_checks == n_rounding + n_box1 + n_trunc + n_iso + plane_checks
 
     e.emit("invSqrtTwoLower", str(inv_sqrt2_4dp), note="Outward downward 4-decimal bound for 1/sqrt(2)")
     e.emit("dualGapLower", str(gap_4dp), note="Outward downward 4-decimal bound for 1/sqrt(2) - 1/2")
@@ -221,6 +229,10 @@ def main():
     e.emit("twoPlaneProbes", plane_checks, note="Number of rational Pythagorean unit-circle probes")
     e.emit("maxL1RatioSq", max_l1_sq, note="Maximum (|c1|+|c2|)^2 attained among rational Pythagorean probes", auxiliary=True)
     e.emit("totalChecks", total_checks, note="Total exact rational and outward-rounding assertions passed")
+    e.emit("boxOneChecks", n_box1, note="Recorded checks of the Box 1 witness (Theorem 8)")
+    e.emit("truncationChecks", n_trunc, note="Recorded finite-block checks, five for each size in Table 1 (Theorem 8)")
+    e.emit("isoChecks", n_iso, note="Recorded unit tests for Phi and Phi^{-1} (Theorem 10)")
+    e.emit("roundingChecks", n_rounding, note="Recorded checks of the downward-rounded decimals of 1/sqrt(2) and 1/sqrt(2) - 1/2")
     e.emit_table("truncationRows", "\n".join(trunc_rows))
 
     e.save()

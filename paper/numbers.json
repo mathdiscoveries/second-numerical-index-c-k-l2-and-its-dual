@@ -315,6 +315,15 @@
       "tex": "25",
       "word": "twenty-five"
     },
+    "boxOneChecks": {
+      "auxiliary": false,
+      "key": "boxOneChecks",
+      "note": "Recorded checks of the Box 1 witness (Theorem 8)",
+      "ratio": null,
+      "raw": "3",
+      "tex": "3",
+      "word": "three"
+    },
     "dualGapLower": {
       "auxiliary": false,
       "key": "dualGapLower",
@@ -350,6 +359,15 @@
       "raw": "0.707106",
       "tex": "0.707106",
       "word": null
+    },
+    "isoChecks": {
+      "auxiliary": false,
+      "key": "isoChecks",
+      "note": "Recorded unit tests for Phi and Phi^{-1} (Theorem 10)",
+      "ratio": null,
+      "raw": "2",
+      "tex": "2",
+      "word": "two"
     },
     "isoNormPhi": {
       "auxiliary": false,
@@ -387,6 +405,15 @@
       "tex": "2",
       "word": "two"
     },
+    "roundingChecks": {
+      "auxiliary": false,
+      "key": "roundingChecks",
+      "note": "Recorded checks of the downward-rounded decimals of 1/sqrt(2) and 1/sqrt(2) - 1/2",
+      "ratio": null,
+      "raw": "4",
+      "tex": "4",
+      "word": "four"
+    },
     "totalChecks": {
       "auxiliary": false,
       "key": "totalChecks",
@@ -395,6 +422,15 @@
       "raw": "58",
       "tex": "58",
       "word": "fifty-eight"
+    },
+    "truncationChecks": {
+      "auxiliary": false,
+      "key": "truncationChecks",
+      "note": "Recorded finite-block checks, five for each size in Table 1 (Theorem 8)",
+      "ratio": null,
+      "raw": "25",
+      "tex": "25",
+      "word": "twenty-five"
     },
     "truncationSizesCount": {
       "auxiliary": false,
