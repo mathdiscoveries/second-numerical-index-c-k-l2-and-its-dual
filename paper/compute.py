@@ -10,7 +10,7 @@ Computes exact rational and outward-rounded decimal witnesses for:
      quotient norm drop ||T* - U|| = 1 across block sizes N in {2, 4, 8, 16, 32};
   3. The explicit linear isomorphism Phi : c(l2^2) -> c0(l2^2) attaining
      ||Phi|| = ||Phi^{-1}|| = 2;
-  4. Rational Pythagorean-triple probes of the 2-plane compression bounds.
+  4. Rational Pythagorean-triple probes of the angular bounds used in the two-plane estimates.
 
 Pure Python standard library only; never reads manuscript or config files.
 """
@@ -130,7 +130,7 @@ def check_finite_truncations(e):
 
 
 def check_c_c0_isomorphism(e):
-    """Verify exact norms ||Phi|| = 2 and ||Phi^{-1}|| = 2 for c(H) -> c0(H)."""
+    """Test witnesses attaining the proved norms ||Phi|| = 2 and ||Phi^{-1}|| = 2 for c(H) -> c0(H)."""
     e1 = (Fraction(1), Fraction(0))
     neg_e1 = (Fraction(-1), Fraction(0))
     zero = (Fraction(0), Fraction(0))
@@ -158,7 +158,7 @@ def check_c_c0_isomorphism(e):
 
 
 def check_two_plane_probes(e):
-    """Verify 2-plane compression ratios on exact rational Pythagorean unit vectors."""
+    """Verify the angular bounds used in the two-plane estimates on exact rational Pythagorean unit vectors."""
     triples = [
         (3, 4, 5), (5, 12, 13), (8, 15, 17), (7, 24, 25),
         (20, 21, 29), (9, 40, 41), (12, 35, 37), (11, 60, 61),
