@@ -1,4 +1,4 @@
-# `SecondNumericalIndexCKL2AndItsDual` (Lean 4 Formalization)
+# Second numerical index of C(K, H) and its dual (Lean 4 Formalization)
 
 Pure-kernel Lean 4 (`v4.35.0`) + Mathlib formalization of the second numerical index $n'(C(K, \ell_2^d))$ ($d \ge 2$) and its dual, resolving Kim–Lee–Martín–Merí (arXiv:1604.06198) Problem 9.4 negatively, partially resolving Problem 9.6, exhibiting a strict quotient-norm drop under adjunction ($\|T^* + Z(X^*)\| = 1 < 2 = \|T + Z(X)\|$), establishing the isomorphic contrast $c(\ell_2^d) \simeq_L c_0(\ell_2^d)$, and formalizing Phillips–Whitley noncomplementation in $\ell_\infty$.
 

@@ -1,5 +1,5 @@
 {
-  "title": "SecondNumericalIndexCKL2AndItsDual: Lean 4 Formalization of the Second Numerical Index of C(K, l2^d) and Its Dual",
+  "title": "Second numerical index of C(K, H) and its dual",
   "upload_type": "software",
   "description": "Pure-kernel Lean 4 + Mathlib formalization (zero sorry in Solution.lean and the proved library while Challenge.lean intentionally holds 12 Palomar Comparator sorry placeholders, zero native_decide, standard axioms only) proving 12 of 12 compared results, comprising eight main theorems, two direct corollaries, and two supporting results, for the second numerical index n'(X) of real Banach spaces C(K, l2^d) (d >= 2) and their duals: universal lower bound n'(C(K, l2^d)) >= 1/2 for every nonempty compact Hausdorff space K with contractive skew projection and multiplier characterization; sharp equality n'(C(K, l2^d)) = n'(C(K, C)_R) = 1/2 (regarded as a real Banach space) at any non-isolated G_delta point (including infinite compact metrizable and countably infinite compact Hausdorff K, partially answering KLMM Problem 9.6); universal lower bound n'(l1(Gamma, l2^d)) >= 1/sqrt(2) for every nonempty Gamma with skew-diagonal characterization; isometric dual C(K, l2^d)* ~= l1(K, l2^d) for countable compact Hausdorff K, with strict dual separation n'(X*) >= 1/sqrt(2) > 1/2 = n'(X) for every countably infinite compact Hausdorff K (settling KLMM Problem 9.4 negatively); explicit adjoint quotient-norm drop ||T* + Z(X*)|| = 1 < 2 = ||T + Z(X)|| on c(l2^2); elementary adjoint invariance v(T*) = v(T); isomorphic contrast c(l2^d) ~= c0(l2^d) with isometric duals yet n'(c0(l2^d)) >= n'(c0(l2^d)*) >= 1/sqrt(2) > 1/2 = n'(c(l2^d)); and Phillips-Whitley noncomplementation of c0 and c(l2^d) in their l_infty biduals. Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/second-numerical-index-c-k-l2-and-its-dual",
   "creators": [
@@ -53,6 +53,46 @@
       "identifier": "https://doi.org/10.1017/s0013091500028583",
       "relation": "references",
       "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://zbmath.org/?q=an:0025.34202",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://zbmath.org/?q=an:0143.15301",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://zbmath.org/?q=an:0197.10402",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://zbmath.org/?q=an:0464.47001",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/0809.3644",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1804.01499",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2102.10937",
+      "relation": "references",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/math/0509374",
+      "relation": "references",
+      "resource_type": "publication-preprint"
     }
   ],
   "notes": "Unrefereed. Generated and checked by AI systems. No human mathematician has yet refereed the proof."

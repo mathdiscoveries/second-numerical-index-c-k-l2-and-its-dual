@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this Lean 4 formalization, please cite it as below. Generated and checked by AI systems. No human mathematician has yet refereed the proof."
-title: "SecondNumericalIndexCKL2AndItsDual: Lean 4 Formalization of the Second Numerical Index of C(K, l2^d) and Its Dual"
+title: "Second numerical index of C(K, H) and its dual: Lean 4 Formalization of the Second Numerical Index of C(K, l2^d) and Its Dual"
 type: software
 authors:
   - family-names: Hughes

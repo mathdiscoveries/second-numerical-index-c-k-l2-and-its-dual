@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "The Second Numerical Index of C(K, l2^d) and Its Dual"
+  name: "Second numerical index of C(K, H) and its dual"
   description: >-
     For finite-dimensional real Hilbert spaces H = l2^d (d >= 2), we prove in
     pure-kernel Lean 4 + Mathlib (12 of 12 compared results: 8 main theorems,
@@ -30,7 +30,7 @@ classification:
   msc2020: ["46B04", "46B20", "47A12", "46E40"]
 
 sources:
-  - title: "The Second Numerical Index of C(K, l2^d) and Its Dual"
+  - title: "Second numerical index of C(K, H) and its dual"
     authors:
       - "Tyler B. Hughes"
     id: "https://doi.org/10.5281/zenodo.25377687"
@@ -255,20 +255,7 @@ related_formalizations:
       or assuming any result from doi:10.5281/zenodo.24748512.
 
 status:
-  scope: >-
-    Proved unconditionally in Lean 4 + Mathlib (v4.35.0) with standard axioms
-    only (zero sorry in Solution.lean and the proved library while
-    Challenge.lean holds 12 intentional Palomar Comparator sorry placeholders,
-    zero native_decide). All 12 of 12 compared results (8 main theorems, 2
-    direct corollaries, 2 supporting results) in Challenge.lean are
-    proved in Solution.lean and backed by
-    SecondNumericalIndexCKL2AndItsDual/*.lean and
-    SecondNumericalIndexCKL2AndItsDual/Verify.lean (98 explicitly queried
-    public library theorems, excluding the 29 Sanity.lean declarations), plus 29
-    Sanity.lean checks (11 hypothesis-satisfiability witnesses and 18
-    affirmative/negative calibration tests covering all 9 definitions in
-    Challenge.lean). Explicit scope boundaries and excluded conditional remarks
-    are documented in SecondNumericalIndexCKL2AndItsDual/BARRIERS.md.
+  scope: "Proved unconditionally in Lean 4 + Mathlib (v4.35.0) with standard axioms only (zero sorry in Solution.lean and the proved library while Challenge.lean holds 12 intentional Palomar Comparator sorry placeholders, zero native_decide). All 12 of 12 compared results (8 main theorems, 2 direct corollaries, 2 supporting results) in Challenge.lean are proved in Solution.lean and backed by SecondNumericalIndexCKL2AndItsDual/*.lean and SecondNumericalIndexCKL2AndItsDual/Verify.lean (98 explicitly queried public library theorems, excluding the 29 Sanity.lean declarations), plus 29 Sanity.lean checks (11 hypothesis-satisfiability witnesses and 18 affirmative/negative calibration tests covering all 9 definitions in Challenge.lean). Explicit scope boundaries and excluded conditional remarks are documented in SecondNumericalIndexCKL2AndItsDual/BARRIERS.md. SecondNumericalIndexCKL2AndItsDual/Verify.lean lists the axioms of 98 declarations; 29 theorems in SecondNumericalIndexCKL2AndItsDual/Sanity.lean are tests outside that list."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]

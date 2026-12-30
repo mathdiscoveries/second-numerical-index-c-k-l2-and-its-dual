@@ -3,6 +3,14 @@
   "note": "Each entry maps a shipped file to its pre-export `source_sha256` and exact shipped `reader_sha256`. `dossier_sha256`, when present, is the digest that an earlier audit recorded for a Lean file whose comments changed afterwards with its code unchanged; `dossier_code_sha256` and `dossier_doc_slots` record its Lean code as `per_file_code_signatures` in `receipt.json` does. The two digests of such a file belong to two stages. Audited: `dossier_sha256` is the digest at an earlier audit, before the comments were edited. Shipped: `reader_sha256` is the digest in the commit that holds this list, and `per_file_sha256` in `receipt.json`, which was issued again after those edits, gives the same one for each file it lists. The signature of the Lean code, `dossier_code_sha256`, is the same at both stages. `per_file_sha256` in `receipt.json` lists only Lean files; for the other files named here, this list is the source.",
   "files": [
     {
+      "path": ".zenodo.json",
+      "source_sha256": "a33b6b58d95bd0459df8df3cdbe6331e9bb61e1af3ae3939bd60bcdd11f0ecbc",
+      "source_lines": 54,
+      "reader_sha256": "50e2c53f549e2c68dbbeaaf8816b5428298cc0d3e5e1f29ec83176290d00b604",
+      "reader_lines": 99,
+      "summary": "standalone reader metadata export"
+    },
+    {
       "path": "Challenge.lean",
       "source_sha256": "077381c819b2b80d72c8c4328335ab8d77948912ed32b0edc0b98565f9ab01bc",
       "source_lines": 209,
@@ -126,9 +134,9 @@
     },
     {
       "path": "README.md",
-      "source_sha256": "cee0ecbbe60f0bc17b833fa65514e7fc94e866fa944220ddcabc923783837d09",
+      "source_sha256": "168586a480e926f8af290ad2d491317d3613f37df45866659a671395fb9dd4f3",
       "source_lines": 50,
-      "reader_sha256": "0e86881fc0a4c017d863f69e62640fc5454f05ab86f5f03f56248409249af7a3",
+      "reader_sha256": "6c7e8cb2d734851e8406d2878168c1c90047eb36154dea5633d904d5e4dfae04",
       "reader_lines": 52,
       "summary": "reader checksum note added"
     },
@@ -577,11 +585,11 @@
     },
     {
       "path": "formalization.yaml",
-      "source_sha256": "c5e0e103f6c7e193df3423da92bfc7092ecee97abc1d8a0dc4099fcb17633f0f",
+      "source_sha256": "5f47982212918cd7d6f5013f8c365497a7f4a089c6e04b2de2431a42a139f456",
       "source_lines": 414,
-      "reader_sha256": "0e6105e0199fe7d8275d3773ea00fa157250b6a0d9db10a4250415569e4b2144",
-      "reader_lines": 394,
-      "summary": "standalone reader metadata export"
+      "reader_sha256": "f15e99e8abce3ccd671fc67be8fb9ae978a848df3e88d75de81bc8f0f3a72288",
+      "reader_lines": 381,
+      "summary": "standalone reader metadata export; claim counts taken from the audit receipt"
     }
   ]
 }
